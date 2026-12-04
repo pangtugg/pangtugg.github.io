@@ -1,13 +1,13 @@
 {
   "version": 1,
   "channel": "beta",
-  "versionName": "1.5.1",
-  "versionCode": 82,
-  "stamp": "20261204a",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.1-20261204a.apk",
+  "versionName": "1.5.2",
+  "versionCode": 83,
+  "stamp": "20261204b",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.2-20261204b.apk",
   "size": 5973608,
-  "sha256": "bb238af9002fec04d392aae85065717bc72cb7bdffb6e6b4ab89b924e6f16963",
+  "sha256": "159feef490eff57ff77c6270fe18d44b96edd1e98ba053c810d832a303065ed6",
   "notes": [
-    "修正系统字号问题，解决设备兼容问题。"
+    "修正商店评分显示，优化下载速度与线路切换提示，短剧应用全部支持镜像加速。"
   ]
 }
