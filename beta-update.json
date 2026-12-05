@@ -6,8 +6,8 @@
   "stamp": "20261206a",
   "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.5-20261206a.apk",
   "size": 5977704,
-  "sha256": "45216e8f86b4548fd540a2f4529ea603a64c17613d6f7ed8776bd03ae137b3e1",
+  "sha256": "65a437d42eb285a2b9969f7e1cd1ed7346a8f9519196de4c893639b6a2005715",
   "notes": [
-    "修复商店下载卡住与安装损坏，统一使用 32 位安装包；新增全局下载进度提示，优化中转站测速、商店介绍与界面显示。"
+    "修复商店下载的资源问题，新增全局下载提示。"
   ]
 }
