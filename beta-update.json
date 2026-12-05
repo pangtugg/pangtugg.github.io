@@ -1,13 +1,13 @@
 {
   "version": 1,
   "channel": "beta",
-  "versionName": "1.5.4",
-  "versionCode": 86,
-  "stamp": "20261205b",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.4-20261205b.apk",
-  "size": 5973608,
-  "sha256": "a00a02f5a0bd1d178c351758a9767acb00e87f91296d7083e3325eeee3a7acf5",
+  "versionName": "1.5.5",
+  "versionCode": 87,
+  "stamp": "20261206a",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.5-20261206a.apk",
+  "size": 5977704,
+  "sha256": "45216e8f86b4548fd540a2f4529ea603a64c17613d6f7ed8776bd03ae137b3e1",
   "notes": [
-    "短剧分类新增 MyDouyin TV，红果系列同步最新版本；64 位电视优先下载 64 位版，商店下载线路改用最新实测清单。"
+    "修复商店下载卡住与安装损坏，统一使用 32 位安装包；新增全局下载进度提示，优化中转站测速、商店介绍与界面显示。"
   ]
 }
