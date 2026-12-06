@@ -5,9 +5,9 @@
   "versionCode": 87,
   "stamp": "20261206a",
   "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.5-20261206a.apk",
-  "size": 5977704,
-  "sha256": "65a437d42eb285a2b9969f7e1cd1ed7346a8f9519196de4c893639b6a2005715",
+  "size": 5981856,
+  "sha256": "a70f07107788409cd4727dbd382648e0b9dd14fa744223dc7d53395474e6d2dc",
   "notes": [
-    "修复商店下载的资源问题，新增全局下载提示。"
+    "修复商店下载的资源问题，新增全局下载提示，优化手机端字体与页面显示。"
   ]
 }
