@@ -1,13 +1,13 @@
 {
   "version": 1,
   "channel": "beta",
-  "versionName": "1.5.6",
-  "versionCode": 88,
-  "stamp": "20261207a",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.6-20261207a.apk",
+  "versionName": "1.5.7",
+  "versionCode": 89,
+  "stamp": "20261209a",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.7-20261209a.apk",
   "size": 5994831,
-  "sha256": "450e42ec256f8e8ebc850de3a672c050a43ef137852a215527116da39d436311",
+  "sha256": "9d2a1c391efd6d159615c2424ae07d9c27e1313f514912f9f0df2300d8d00bdd",
   "notes": [
-    "优化界面显示与镜像站线路。"
+    "MYTV家族新增 myBox。"
   ]
 }
