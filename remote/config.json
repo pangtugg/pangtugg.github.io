@@ -77,20 +77,12 @@
       "kind": 1,
       "mytvOnly": false,
       "urls": [
-        "https://iptv-org.github.io/iptv/countries/cn.m3u"
-      ]
-    },
-    {
-      "no": "7",
-      "kind": 1,
-      "mytvOnly": false,
-      "urls": [
         "https://cdn.jsdelivr.net/gh/bestK/iptv@main/iptv.m3u",
         "https://raw.githubusercontent.com/bestK/iptv/main/iptv.m3u"
       ]
     },
     {
-      "no": "8",
+      "no": "7",
       "kind": 0,
       "mytvOnly": false,
       "urls": [
@@ -98,7 +90,7 @@
       ]
     },
     {
-      "no": "9",
+      "no": "8",
       "kind": 0,
       "mytvOnly": false,
       "urls": [
@@ -106,7 +98,7 @@
       ]
     },
     {
-      "no": "10",
+      "no": "9",
       "kind": 0,
       "mytvOnly": false,
       "urls": [
@@ -114,7 +106,7 @@
       ]
     },
     {
-      "no": "11",
+      "no": "10",
       "kind": 0,
       "mytvOnly": false,
       "urls": [
