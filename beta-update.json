@@ -3,11 +3,11 @@
   "channel": "beta",
   "versionName": "1.5.9",
   "versionCode": 91,
-  "stamp": "20261218c",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.9-20261218c.apk",
-  "size": 5998983,
-  "sha256": "1f839cc1eddd6f3cf666e2876890efb0184ad9a9554393952e16ff430182daaa",
+  "stamp": "20261218d",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.9-20261218d.apk",
+  "size": 6003079,
+  "sha256": "f1f693ec4a6ec19c738930b3cc98762c3f9f85fc6590292a712202d0bd90d786",
   "notes": [
-    "修复下载安装与进度提示，升级直播和 MY 家族推送，影视源更新并提升去广告。"
+    "修复下载安装与进度提示，优化商店显示与已装识别，升级直播和 MY 家族推送，影视源更新并提升去广告。"
   ]
 }
