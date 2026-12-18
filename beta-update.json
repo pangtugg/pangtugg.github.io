@@ -6,7 +6,7 @@
   "stamp": "20261218a",
   "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.8-20261218a.apk",
   "size": 5994831,
-  "sha256": "ae2655a1cda56a6c74c17683d8c2f846d3b8d38f2cc1bdf1fe2dc9343cec3074",
+  "sha256": "d06de97f079549541a673943175366d1319a59e86ae067852aec0b3b115e4244",
   "notes": [
     "修复下载后不安装及进度提示不消失问题，优化直播源推送与清理提示。"
   ]
