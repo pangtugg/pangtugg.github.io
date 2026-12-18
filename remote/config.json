@@ -88,6 +88,38 @@
         "https://cdn.jsdelivr.net/gh/bestK/iptv@main/iptv.m3u",
         "https://raw.githubusercontent.com/bestK/iptv/main/iptv.m3u"
       ]
+    },
+    {
+      "no": "8",
+      "kind": 0,
+      "mytvOnly": false,
+      "urls": [
+        "https://xn--6orr3pi6g9uu.top"
+      ]
+    },
+    {
+      "no": "9",
+      "kind": 0,
+      "mytvOnly": false,
+      "urls": [
+        "https://tvbox-public.gaoops.top/"
+      ]
+    },
+    {
+      "no": "10",
+      "kind": 0,
+      "mytvOnly": false,
+      "urls": [
+        "http://mzrjk.top/VIP"
+      ]
+    },
+    {
+      "no": "11",
+      "kind": 0,
+      "mytvOnly": false,
+      "urls": [
+        "https://jinenge.us.kg/app/tvbox/tvbox.json"
+      ]
     }
   ]
 }
