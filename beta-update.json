@@ -3,11 +3,11 @@
   "channel": "beta",
   "versionName": "1.5.9",
   "versionCode": 91,
-  "stamp": "20261218e",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.9-20261218e.apk",
+  "stamp": "20261218f",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.9-20261218f.apk",
   "size": 5998983,
-  "sha256": "7ff477bf714c44c765f0e4c27a7b90d87eef802cd20f84fc6195fc72fbdb9df8",
+  "sha256": "a79af7c585869d3ad5a25d1e57a2eb5e3ee2016c2951fe14efcb81cd507c6fc6",
   "notes": [
-    "优化开源应用商店排序与下载链接，标注仅手机端应用，改进源推送方式。"
+    "修正开源应用商店条目信息，更新应用至最新版本，完善 VIP 分类显示。"
   ]
 }
