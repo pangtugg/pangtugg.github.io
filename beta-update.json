@@ -1,13 +1,13 @@
 {
   "version": 1,
   "channel": "beta",
-  "versionName": "1.5.7",
-  "versionCode": 89,
-  "stamp": "20261209a",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.7-20261209a.apk",
+  "versionName": "1.5.8",
+  "versionCode": 90,
+  "stamp": "20261218a",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.5.8-20261218a.apk",
   "size": 5994831,
-  "sha256": "9d2a1c391efd6d159615c2424ae07d9c27e1313f514912f9f0df2300d8d00bdd",
+  "sha256": "ae2655a1cda56a6c74c17683d8c2f846d3b8d38f2cc1bdf1fe2dc9343cec3074",
   "notes": [
-    "MYTV家族新增 myBox。"
+    "修复下载后不安装及进度提示不消失问题，优化直播源推送与清理提示。"
   ]
 }
