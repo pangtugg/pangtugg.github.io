@@ -772,17 +772,24 @@
   let activeIdx = -1;
   let lastTs = null;
   let audioUnlocked = false;
+  let playRound = 0;        // 播放轮次：第 1 遍有声，第 2 遍起默认静音
+  let userSoundOn = false;  // 用户是否主动开过声音（开了则之后每轮都出声）
   // 浏览器拦了有声自动播后：用户第一次交互（点/触摸/按键/滚动）立即取消静音出声
   function unlockAudioOnFirstGesture() {
     if (audioUnlocked) return;
-    const unlock = () => {
+    const unlock = (e) => {
       if (audioUnlocked) return;
+      // 用户点的是声音按钮：交给按钮自身逻辑处理，避免捕获/冒泡双重切换
+      if (e && e.target && e.target.closest && e.target.closest('#muteBtn')) return;
       audioUnlocked = true;
-      muted = false;
-      audio.muted = false;
-      try { audio.volume = 1; } catch (e) {}
-      muteBtn.textContent = '🔊 声音开';
-      muteBtn.classList.add('active');
+      // 只在“本轮本应出声”时恢复；不标记为“主动开声”，否则后续循环不会静音
+      if (playRound === 0 || userSoundOn) {
+        muted = false;
+        audio.muted = false;
+        try { audio.volume = 1; } catch (e) {}
+        muteBtn.textContent = '🔊 声音开';
+        muteBtn.classList.add('active');
+      }
       if (audio.paused) { try { const pr = audio.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} }
       ['click', 'touchstart', 'keydown', 'scroll'].forEach(ev =>
         window.removeEventListener(ev, unlock, true));
@@ -846,16 +853,26 @@
     }
     playing = true;
     playBtn.textContent = '⏸ 暂停';
+    // 声音策略：第 1 遍尝试有声；第 2 遍起默认静音，除非用户主动开过声音
+    if (playRound === 0) {
+      muted = false;  // 第一遍：默认有声
+    } else if (!userSoundOn) {
+      muted = true;   // 循环且用户没主动开声：静音，避免反复自动出声
+    }
     audio.muted = muted;
+    muteBtn.textContent = muted ? '🔇 点我开声音' : '🔊 声音开';
+    muteBtn.classList.toggle('active', !muted);
     lastTs = performance.now();
     const pr = audio.play();
     if (pr && typeof pr.catch === 'function') pr.catch(() => {
-      // 有声自动播被浏览器策略拦 -> 先静音起播（时间轴照走），用户第一次点页面任意处立刻出声
-      muted = true; audio.muted = true;
-      muteBtn.textContent = '🔇 点我开声音';
-      muteBtn.classList.remove('active');
+      // 浏览器拦了有声自动播：静音起播保时间轴，首次点击任意处立刻出声
+      if (!audioUnlocked) {
+        muted = true; audio.muted = true;
+        muteBtn.textContent = '🔇 点我开声音';
+        muteBtn.classList.remove('active');
+        unlockAudioOnFirstGesture();
+      }
       try { const p2 = audio.play(); if (p2 && p2.catch) p2.catch(() => {}); } catch (e) {}
-      unlockAudioOnFirstGesture();
     });
     const cp = document.getElementById('centerPause');
     if (cp) cp.classList.remove('show');
@@ -892,9 +909,11 @@
   playBtn.addEventListener('click', () => playing ? pause() : start(tCur >= DURATION));
   replayBtn.addEventListener('click', () => start(true));
   muteBtn.addEventListener('click', () => {
+    audioUnlocked = true; // 用户已主动交互，浏览器限制视作解除
     muted = !muted;
     audio.muted = muted;
-    muteBtn.textContent = muted ? '🔇 已静音' : '🔊 声音开';
+    if (!muted) userSoundOn = true; // 用户主动开声 -> 之后每轮循环都出声
+    muteBtn.textContent = muted ? '🔇 点我开声音' : '🔊 声音开';
     muteBtn.classList.toggle('active', !muted);
   });
 
@@ -966,8 +985,14 @@
     e.stopPropagation();
     if (!playing) start(tCur >= DURATION);
   });
-  // 循环播放
-  setInterval(() => { if (!playing && tCur >= DURATION) start(true); }, 300);
+  // 循环播放：播完从头再来；第 2 遍起默认静音，除非用户主动开过声音
+  setInterval(() => {
+    if (!playing && tCur >= DURATION) {
+      playRound++;
+      try { audio.currentTime = 0; } catch (e) {}
+      start(true);
+    }
+  }, 300);
   start(true);
   render(0);
   requestAnimationFrame(loop);
