@@ -905,20 +905,13 @@
   });
   // 主动告诉父页初始状态，避免两边按钮显示不一致
   try { window.parent && window.parent.postMessage({ type: 'pangtu-promo-state', playing, muted }, '*'); } catch (err) {}
-  // 控制条整体：鼠标进入视频区满 1 秒淡入；鼠标在视频或控制条上都保持，离开整个区域才隐藏
+  // 控制条整体：鼠标进入视频区立即显示，停在视频或控制条上都保持，离开整个区域才隐藏
   (function () {
     const shell = document.querySelector('.app-shell');
     const bar = document.querySelector('.controls');
     if (!shell || !bar) return;
-    let timer = null;
-    shell.addEventListener('mouseenter', () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => bar.classList.add('show'), 1000);
-    });
-    shell.addEventListener('mouseleave', () => {
-      clearTimeout(timer);
-      bar.classList.remove('show');
-    });
+    shell.addEventListener('mouseenter', () => bar.classList.add('show'));
+    shell.addEventListener('mouseleave', () => bar.classList.remove('show'));
   })();
   try {
     audio.play().catch(() => {});
