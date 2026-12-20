@@ -514,16 +514,18 @@
   .topbar,.exit-clean,#startOverlay{display:none !important}
   .app-shell{padding:0 !important;gap:0 !important;max-width:none !important;width:100% !important;position:relative !important}
   .stage{border-radius:0 !important;border:none !important;box-shadow:none !important}
-  /* 控制条悬浮在画面底部，不占 16:9 高度；只留 播放/声音 + 进度/时间 */
+  /* 嵌入模式：控制条整体默认隐藏不挡字幕，鼠标悬停视频满 1 秒淡入、离开即隐藏 */
   .controls{
     position:absolute !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:60 !important;
     width:100% !important;flex-direction:row !important;align-items:center !important;gap:12px !important;
-    padding:8px 14px !important;border:none !important;border-top:1px solid rgba(255,255,255,.1) !important;
-    border-radius:0 !important;background:linear-gradient(0deg,rgba(5,5,7,.92),rgba(5,5,7,.5)) !important;
-    backdrop-filter:blur(10px) !important;
+    padding:8px 14px !important;border:none !important;border-radius:0 !important;
+    background:linear-gradient(0deg,rgba(5,5,7,.86),rgba(5,5,7,0)) !important;
+    backdrop-filter:none !important;opacity:0 !important;transition:opacity .28s ease !important;
+    pointer-events:none !important;
   }
+  .controls.show{opacity:1 !important;pointer-events:auto !important}
   .controls .scrub-row{flex:1.5 !important}
-  .controls .btn-row{flex:1 !important;justify-content:flex-end !important;flex-wrap:nowrap !important}
+  .controls .btn-row{flex:0 0 auto !important;justify-content:flex-end !important;flex-wrap:nowrap !important}
   .controls .jump-group,.controls .btn-row>.btn-g:last-child,.controls #replayBtn{display:none !important}
   .controls .time-txt{min-width:76px !important}
   .controls button.btn{font-size:12px !important;padding:5px 11px !important}
@@ -903,6 +905,21 @@
   });
   // 主动告诉父页初始状态，避免两边按钮显示不一致
   try { window.parent && window.parent.postMessage({ type: 'pangtu-promo-state', playing, muted }, '*'); } catch (err) {}
+  // 控制条整体：鼠标悬停在视频上满 1 秒才淡入（按钮+进度条一起），离开视频立即隐藏
+  (function () {
+    const stage = document.querySelector('.stage');
+    const bar = document.querySelector('.controls');
+    if (!stage || !bar) return;
+    let timer = null;
+    stage.addEventListener('mouseenter', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => bar.classList.add('show'), 1000);
+    });
+    stage.addEventListener('mouseleave', () => {
+      clearTimeout(timer);
+      bar.classList.remove('show');
+    });
+  })();
   try {
     audio.play().catch(() => {});
   } catch (e) {}
