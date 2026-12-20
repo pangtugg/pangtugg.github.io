@@ -509,11 +509,25 @@
     .time-txt { min-width: 68px; font-size: 11px; }
   }
 
-  /* === 网站嵌入模式：只留 16:9 舞台，静音自动播 === */
+  /* === 网站嵌入模式：16:9 舞台 + 底部悬浮精简控制条 === */
   html,body{background:transparent !important}
-  .topbar,.controls,.exit-clean,#startOverlay{display:none !important}
-  .app-shell{padding:0 !important;gap:0 !important;max-width:none !important;width:100% !important}
+  .topbar,.exit-clean,#startOverlay{display:none !important}
+  .app-shell{padding:0 !important;gap:0 !important;max-width:none !important;width:100% !important;position:relative !important}
   .stage{border-radius:0 !important;border:none !important;box-shadow:none !important}
+  /* 控制条悬浮在画面底部，不占 16:9 高度；只留 播放/声音 + 进度/时间 */
+  .controls{
+    position:absolute !important;left:0 !important;right:0 !important;bottom:0 !important;z-index:60 !important;
+    width:100% !important;flex-direction:row !important;align-items:center !important;gap:12px !important;
+    padding:8px 14px !important;border:none !important;border-top:1px solid rgba(255,255,255,.1) !important;
+    border-radius:0 !important;background:linear-gradient(0deg,rgba(5,5,7,.92),rgba(5,5,7,.5)) !important;
+    backdrop-filter:blur(10px) !important;
+  }
+  .controls .scrub-row{flex:1.5 !important}
+  .controls .btn-row{flex:1 !important;justify-content:flex-end !important;flex-wrap:nowrap !important}
+  .controls .jump-group,.controls .btn-row>.btn-g:last-child,.controls #replayBtn{display:none !important}
+  .controls .time-txt{min-width:76px !important}
+  .controls button.btn{font-size:12px !important;padding:5px 11px !important}
+  .controls .edge-progress{display:none !important}
 </style>
 </head>
 <body>
@@ -870,14 +884,25 @@
   });
 
 
-  // === 网站嵌入模式：静音自动播；父页按钮通过 postMessage 切换暂停 ===
+  // === 网站嵌入模式：静音自动播（浏览器策略），用户点控制条「开声音」即出声 ===
   muted = true;
   audio.muted = true;
+  // 同步控制条按钮显示为「已静音 / 点我开声音」，别让按钮和实际状态对不上
+  muteBtn.textContent = '🔇 点我开声音';
+  muteBtn.classList.remove('active');
+  // 父页按钮通过 postMessage 切换暂停；父页也能读回当前播放状态
   window.addEventListener('message', (e) => {
-    if (e.data === 'pangtu-promo-toggle') {
+    const d = e.data;
+    if (d === 'pangtu-promo-toggle') {
       playing ? pause() : start(tCur >= DURATION);
+    } else if (d === 'pangtu-promo-query') {
+      try {
+        e.source && e.source.postMessage({ type: 'pangtu-promo-state', playing, muted }, '*');
+      } catch (err) {}
     }
   });
+  // 主动告诉父页初始状态，避免两边按钮显示不一致
+  try { window.parent && window.parent.postMessage({ type: 'pangtu-promo-state', playing, muted }, '*'); } catch (err) {}
   try {
     audio.play().catch(() => {});
   } catch (e) {}
