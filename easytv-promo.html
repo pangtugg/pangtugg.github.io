@@ -530,6 +530,19 @@
   .controls .time-txt{min-width:76px !important}
   .controls button.btn{font-size:12px !important;padding:5px 11px !important}
   .controls .edge-progress{display:none !important}
+  /* 中央暂停按钮：半透明、居中，暂停时显示；鼠标离开视频区隐藏 */
+  .center-pause{
+    position:absolute !important;top:50% !important;left:50% !important;transform:translate(-50%,-50%) !important;
+    z-index:55 !important;width:72px !important;height:72px !important;border-radius:50% !important;
+    border:1px solid rgba(255,255,255,.28) !important;background:rgba(5,5,7,.5) !important;
+    backdrop-filter:blur(8px) !important;color:#fff !important;font-size:30px !important;line-height:1 !important;
+    display:grid !important;place-items:center !important;cursor:pointer !important;
+    opacity:0 !important;pointer-events:none !important;transition:opacity .2s ease !important;
+  }
+  .center-pause.show{opacity:1 !important;pointer-events:auto !important}
+  .center-pause:hover{background:rgba(139,92,246,.5) !important}
+  /* 嵌入模式覆盖内联 display:none */
+  #centerPause{display:grid !important}
 </style>
 </head>
 <body>
@@ -665,6 +678,7 @@
     </section>
 
     <div class="edge-progress"><div class="edge-progress-fill" id="edgeFill"></div></div>
+    <button type="button" id="centerPause" class="center-pause" style="display:none" aria-label="暂停或继续播放">⏸</button>
   </div>
 
   <!-- Minimal Controls -->
@@ -816,13 +830,23 @@
     audio.muted = muted;
     lastTs = performance.now();
     const pr = audio.play();
-    if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+    if (pr && typeof pr.catch === 'function') pr.catch(() => {
+      // 有声自动播被浏览器策略拦截 -> 回退静音，保证画面照常播，声音交给用户点控制条开
+      muted = true; audio.muted = true;
+      muteBtn.textContent = '🔇 点我开声音';
+      muteBtn.classList.remove('active');
+      try { const p2 = audio.play(); if (p2 && p2.catch) p2.catch(() => {}); } catch (e) {}
+    });
+    const cp = document.getElementById('centerPause');
+    if (cp) cp.classList.remove('show');
   }
 
   function pause() {
     playing = false;
     playBtn.textContent = tCur >= DURATION ? '▶ 重播' : '▶ 播放';
     try { audio.pause(); } catch (e) {}
+    const cp = document.getElementById('centerPause');
+    if (cp) cp.classList.add('show');
   }
 
   function loop(ts) {
@@ -886,37 +910,43 @@
   });
 
 
-  // === 网站嵌入模式：静音自动播（浏览器策略），用户点控制条「开声音」即出声 ===
-  muted = true;
-  audio.muted = true;
-  // 同步控制条按钮显示为「已静音 / 点我开声音」，别让按钮和实际状态对不上
-  muteBtn.textContent = '🔇 点我开声音';
-  muteBtn.classList.remove('active');
-  // 父页按钮通过 postMessage 切换暂停；父页也能读回当前播放状态
+  // === 网站嵌入模式：默认开声音自动播（被浏览器拦自动回退静音），点击画面暂停/继续 ===
+  muted = false;
+  audio.muted = false;
+  muteBtn.textContent = '🔊 声音开';
+  muteBtn.classList.add('active');
+  // 父页 postMessage 兼容（现无父页按钮，保留无妨）
   window.addEventListener('message', (e) => {
     const d = e.data;
-    if (d === 'pangtu-promo-toggle') {
-      playing ? pause() : start(tCur >= DURATION);
-    } else if (d === 'pangtu-promo-query') {
-      try {
-        e.source && e.source.postMessage({ type: 'pangtu-promo-state', playing, muted }, '*');
-      } catch (err) {}
+    if (d === 'pangtu-promo-toggle') playing ? pause() : start(tCur >= DURATION);
+    else if (d === 'pangtu-promo-query') {
+      try { e.source && e.source.postMessage({ type: 'pangtu-promo-state', playing, muted }, '*'); } catch (err) {}
     }
   });
-  // 主动告诉父页初始状态，避免两边按钮显示不一致
   try { window.parent && window.parent.postMessage({ type: 'pangtu-promo-state', playing, muted }, '*'); } catch (err) {}
-  // 控制条整体：鼠标进入视频区立即显示，停在视频或控制条上都保持，离开整个区域才隐藏
-  (function () {
-    const shell = document.querySelector('.app-shell');
-    const bar = document.querySelector('.controls');
-    if (!shell || !bar) return;
+  // 控制条：鼠标进入即显示，停在视频或控制条上保持，离开整个区域隐藏
+  const shell = document.querySelector('.app-shell');
+  const bar = document.querySelector('.controls');
+  if (shell && bar) {
     shell.addEventListener('mouseenter', () => bar.classList.add('show'));
-    shell.addEventListener('mouseleave', () => bar.classList.remove('show'));
-  })();
-  try {
-    audio.play().catch(() => {});
-  } catch (e) {}
-  // 网站里循环播放：播完自动从头再来
+    shell.addEventListener('mouseleave', () => {
+      bar.classList.remove('show');
+      const cp = document.getElementById('centerPause');
+      if (cp) cp.classList.remove('show'); // 鼠标离开画面，中央暂停按钮消失
+    });
+  }
+  // 点击画面中心（非控制条、非中央按钮）切换暂停/继续；点中央按钮继续
+  const stage = document.getElementById('stage');
+  const centerPause = document.getElementById('centerPause');
+  if (stage) stage.addEventListener('click', (e) => {
+    if (e.target.closest('.controls') || e.target.closest('#centerPause')) return;
+    playing ? pause() : start(tCur >= DURATION);
+  });
+  if (centerPause) centerPause.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!playing) start(tCur >= DURATION);
+  });
+  // 循环播放
   setInterval(() => { if (!playing && tCur >= DURATION) start(true); }, 300);
   start(true);
   render(0);
