@@ -1003,9 +1003,10 @@
       start(true);
     }
   }, 300);
-  start(true);
+  // 网站嵌入模式：先定格首帧，延迟 3 秒再开始播放（用户要求）
   render(0);
   requestAnimationFrame(loop);
+  setTimeout(() => start(true), 3000);
 })();
 </script>
 </body>
