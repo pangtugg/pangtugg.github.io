@@ -526,9 +526,15 @@
   .controls.show{opacity:1 !important;pointer-events:auto !important}
   .controls .scrub-row{flex:1.5 !important}
   .controls .btn-row{flex:0 0 auto !important;justify-content:flex-end !important;flex-wrap:nowrap !important}
-  .controls .jump-group,.controls .btn-row>.btn-g:last-child,.controls #replayBtn{display:none !important}
+  .controls .jump-group,.controls .btn-row>.btn-g:last-child,.controls #replayBtn,.controls #playBtn{display:none !important}
   .controls .time-txt{min-width:76px !important}
   .controls button.btn{font-size:12px !important;padding:5px 11px !important}
+  /* 喇叭：只留一个图标，圆形简洁风，去掉文字 */
+  .controls #muteBtn.icon-only{
+    width:32px !important;height:32px !important;padding:0 !important;
+    display:grid !important;place-items:center !important;
+    border-radius:50% !important;font-size:15px !important;line-height:1 !important;
+  }
   .controls .edge-progress{display:none !important}
   /* 中央暂停按钮：苹果液态玻璃风 · 胖兔紫极光，半透明 Violet 玻璃 + 内高光 + 柔光 */
   .center-pause{
@@ -688,7 +694,7 @@
     </section>
 
     <div class="edge-progress"><div class="edge-progress-fill" id="edgeFill"></div></div>
-    <button type="button" id="centerPause" class="center-pause" style="display:none" aria-label="暂停或继续播放">⏸</button>
+    <button type="button" id="centerPause" class="center-pause" style="display:none" aria-label="继续播放">▶</button>
   </div>
 
   <!-- Minimal Controls -->
@@ -703,7 +709,7 @@
       <div class="btn-g">
         <button class="btn primary" id="playBtn">▶ 播放</button>
         <button class="btn" id="replayBtn">↻ 重播</button>
-        <button class="btn active" id="muteBtn">🔊 声音开</button>
+        <button class="btn icon-only active" id="muteBtn" aria-label="关闭声音">🔊</button>
       </div>
       <div class="btn-g jump-group">
         <button class="jp on" data-t="0">开场</button>
@@ -797,7 +803,8 @@
         muted = false;
         audio.muted = false;
         try { audio.volume = 1; } catch (e) {}
-        muteBtn.textContent = '🔊 声音开';
+        muteBtn.textContent = '🔊';
+        muteBtn.setAttribute('aria-label', '关闭声音');
         muteBtn.classList.add('active');
       }
       if (audio.paused) { try { const pr = audio.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} }
@@ -870,7 +877,8 @@
       muted = true;   // 循环且用户没主动开声：静音，避免反复自动出声
     }
     audio.muted = muted;
-    muteBtn.textContent = muted ? '🔇 点我开声音' : '🔊 声音开';
+    muteBtn.textContent = muted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-label', muted ? '开启声音' : '关闭声音');
     muteBtn.classList.toggle('active', !muted);
     lastTs = performance.now();
     const pr = audio.play();
@@ -878,22 +886,33 @@
       // 浏览器拦了有声自动播：静音起播保时间轴，首次点击任意处立刻出声
       if (!audioUnlocked) {
         muted = true; audio.muted = true;
-        muteBtn.textContent = '🔇 点我开声音';
+        muteBtn.textContent = '🔇';
+        muteBtn.setAttribute('aria-label', '开启声音');
         muteBtn.classList.remove('active');
         unlockAudioOnFirstGesture();
       }
       try { const p2 = audio.play(); if (p2 && p2.catch) p2.catch(() => {}); } catch (e) {}
     });
+    // 播放中：中央按钮变成暂停键（⏸），点它会暂停；先隐藏，鼠标移入画面再显示
     const cp = document.getElementById('centerPause');
-    if (cp) cp.classList.remove('show');
+    if (cp) {
+      cp.textContent = '⏸';
+      cp.setAttribute('aria-label', '暂停');
+      cp.classList.remove('show');
+    }
   }
 
   function pause() {
     playing = false;
     playBtn.textContent = tCur >= DURATION ? '▶ 重播' : '▶ 播放';
     try { audio.pause(); } catch (e) {}
+    // 暂停中：中央按钮变成播放键（▶），点它继续；常驻显示，告诉用户点这里能恢复
     const cp = document.getElementById('centerPause');
-    if (cp) cp.classList.add('show');
+    if (cp) {
+      cp.textContent = '▶';
+      cp.setAttribute('aria-label', '继续播放');
+      cp.classList.add('show');
+    }
   }
 
   function loop(ts) {
@@ -923,7 +942,8 @@
     muted = !muted;
     audio.muted = muted;
     if (!muted) userSoundOn = true; // 用户主动开声 -> 之后每轮循环都出声
-    muteBtn.textContent = muted ? '🔇 点我开声音' : '🔊 声音开';
+    muteBtn.textContent = muted ? '🔇' : '🔊';
+    muteBtn.setAttribute('aria-label', muted ? '开启声音' : '关闭声音');
     muteBtn.classList.toggle('active', !muted);
   });
 
@@ -962,7 +982,7 @@
   // === 网站嵌入模式：默认开声音自动播（被浏览器拦自动回退静音），点击画面暂停/继续 ===
   muted = false;
   audio.muted = false;
-  muteBtn.textContent = '🔊 声音开';
+  muteBtn.textContent = '🔊';
   muteBtn.classList.add('active');
   // 父页 postMessage 兼容（现无父页按钮，保留无妨）
   window.addEventListener('message', (e) => {
@@ -977,14 +997,20 @@
   const shell = document.querySelector('.app-shell');
   const bar = document.querySelector('.controls');
   if (shell && bar) {
-    shell.addEventListener('mouseenter', () => bar.classList.add('show'));
+    shell.addEventListener('mouseenter', () => {
+      bar.classList.add('show');
+      // 暂停态：移回画面就把中央播放键（▶）显示出来，让人知道点哪里继续
+      const cp = document.getElementById('centerPause');
+      if (cp && !playing) cp.classList.add('show');
+    });
     shell.addEventListener('mouseleave', () => {
       bar.classList.remove('show');
       const cp = document.getElementById('centerPause');
-      if (cp) cp.classList.remove('show'); // 鼠标离开画面，中央暂停按钮消失
+      // 只有播放态移出才隐藏中央键；暂停态保持常驻，移出移回都看得见继续键
+      if (cp && playing) cp.classList.remove('show');
     });
   }
-  // 点击画面中心（非控制条、非中央按钮）切换暂停/继续；点中央按钮继续
+  // 点击画面中心（非控制条、非中央按钮）切换暂停/继续；点中央按钮来回切换
   const stage = document.getElementById('stage');
   const centerPause = document.getElementById('centerPause');
   if (stage) stage.addEventListener('click', (e) => {
@@ -993,7 +1019,8 @@
   });
   if (centerPause) centerPause.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (!playing) start(tCur >= DURATION);
+    // 播放中点它暂停，暂停中点它继续，图标随状态切换
+    playing ? pause() : start(tCur >= DURATION);
   });
   // 循环播放：播完从头再来；第 2 遍起默认静音，除非用户主动开过声音
   setInterval(() => {
