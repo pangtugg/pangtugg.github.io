@@ -3,11 +3,11 @@
   "channel": "lite",
   "versionName": "1.1",
   "versionCode": 67,
-  "stamp": "20261222d",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.1-20261222d.apk",
-  "size": 562623,
-  "sha256": "599c82ad404e85c55025aaee51879e85dcd21854458b1bfb1de9b982a6f3a2bc",
+  "stamp": "20261223a",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.1-20261223a.apk",
+  "size": 564345,
+  "sha256": "087c3528f402eed38a5afbb17c89bce4c706e5311ce3dca9e31fc214fdc4adc7",
   "notes": [
-    "补齐开源应用商店、频道订阅推送、极简桌面、顶部下载条、字号调节与线路测速；修复清理页焦点、文字快传丢失、投屏循环播放等旧版问题；全站零动效"
+    "修复手机闪退与显示问题，优化焦点、下载推送和流畅度，完善更新检查并隐藏手机端电视专用入口。"
   ]
 }

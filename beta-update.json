@@ -3,11 +3,11 @@
   "channel": "beta",
   "versionName": "1.6.1",
   "versionCode": 101,
-  "stamp": "20261223b",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.6.1-20261223b.apk",
-  "size": 8530356,
-  "sha256": "ff9c73ad8f61c0e395b44ad1f10e63739e0e44433e3a908dac53a731d7b89ac7",
+  "stamp": "20261223c",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.6.1-20261223c.apk",
+  "size": 8530412,
+  "sha256": "ce0d8b6c276b42ca7f5f9c6f26bed67c6c3cb16a14a22c13e5912a8f129bdb73",
   "notes": [
-    "减少界面重复绘制，优化遥控器焦点与文字显示，运行更流畅。"
+    "修复手机闪退与显示问题，优化焦点、下载推送和流畅度，完善更新检查并隐藏手机端电视专用入口。"
   ]
 }
