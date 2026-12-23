@@ -3,10 +3,10 @@
   "channel": "beta",
   "versionName": "1.6.1",
   "versionCode": 101,
-  "stamp": "20261222c",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.6.1-20261222c.apk",
+  "stamp": "20261222d",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.6.1-20261222d.apk",
   "size": 8530356,
-  "sha256": "483f083115bcdd221c9380b391928b01aacc01dc40d55240dec8e94cc827c97a",
+  "sha256": "0d3720ca0588dd7c85ac9050fc0ad7bc7203fa32e217ae12c60b5caabbda11d6",
   "notes": [
     "修复手机闪退，优化焦点、下载与推源体验，运行更流畅。"
   ]
