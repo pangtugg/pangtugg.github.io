@@ -3,10 +3,10 @@
   "channel": "lite",
   "versionName": "1.1",
   "versionCode": 67,
-  "stamp": "20261224a",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.1-20261224a.apk",
-  "size": 565730,
-  "sha256": "50d455adfde6a91a1b06221deac80aaaf12370ec7a69ac6498698b6e2565424b",
+  "stamp": "20261224b",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.1-20261224b.apk",
+  "size": 565733,
+  "sha256": "c9344d9e3c7b90aeff2a0e1a4fb6defa5a5fff5291883115c12f73fc92db7980",
   "notes": [
     "v1.6.2：优化界面动效，改进性能自测方式。"
   ]
