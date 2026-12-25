@@ -1,0 +1,222 @@
+{
+  "updated": "2026-12-25",
+  "files": {
+    "Ansub/tv-detox": {
+      "file": "ansub-tv-detox.apk",
+      "version": "1.5.7",
+      "size": 54110,
+      "sha256": "41765ffa32d527ea092d5efa46abbd8da455201e94eede007c810f0c6686c0fd",
+      "pkg": "com.ansub.tvhome"
+    },
+    "MetaCubeX/ClashMetaForAndroid": {
+      "file": "metacubex-clashmetaforandroid.apk",
+      "version": "2.11.36",
+      "size": 123194776,
+      "sha256": "8c0745deba065d32285955a8e2932e752f9a51747858c72d7a29882cd43cfbb5",
+      "pkg": "com.github.metacubex.clash.meta"
+    },
+    "chinasoul/BT": {
+      "file": "chinasoul-bt.apk",
+      "version": "0.9.41",
+      "size": 3296332,
+      "sha256": "fd69d8aa2b14bf6ccc03dfb708380b460dd865bc181bbf6ddd5a6eb84227ac9d",
+      "pkg": "com.chinasoul.bt"
+    },
+    "gkd-kit/gkd": {
+      "file": "gkd-kit-gkd.apk",
+      "version": "1.13.0",
+      "size": 4387009,
+      "sha256": "584f3261e350bc72f0b773d7a50aea406eefe0e31a0bbaa8481004d551003027",
+      "pkg": "li.songe.gkd"
+    },
+    "if-lensman/libretv-standalone": {
+      "file": "if-lensman-libretv.apk",
+      "version": "0.21.0",
+      "size": 5611075,
+      "sha256": "657d7fda712ca794ca7c1f770a3b18a5643d6a5eefaba742a88135e389504c39",
+      "pkg": "family.libretv.standalone"
+    },
+    "j4Uq/TVBoxOSC": {
+      "file": "j4uq-tvboxosc.apk",
+      "version": "20260914",
+      "size": 19801000,
+      "sha256": "ba4fbd2e371e1a8e606766cd204c2b4b7581a046b3127dce1a5ce3bf02d5ab83",
+      "pkg": "com.github.tvbox.osc.jun"
+    },
+    "markwaveio/douyin-tv-onn": {
+      "file": "markwaveio-douyin-tv-onn.apk",
+      "version": "1.0.12",
+      "size": 5822443,
+      "sha256": "95ced9088694b38176b00b3b285fae1e12606a97d911ea8a1d16fdb2c4493c71",
+      "pkg": "com.douyin.tv"
+    },
+    "mlm-games/Fluffy": {
+      "file": "mlm-games-fluffy.apk",
+      "version": "4.6.0",
+      "size": 7860287,
+      "sha256": "4cd85bd47a808c0a6104ec63f8f2edeea4b26fb2968f0d32bc3efb27d710e284",
+      "pkg": "app.fluffy"
+    },
+    "mytv-android/myBV": {
+      "file": "mytv-android-myBV.apk",
+      "version": "1.1.0.r1241.e916647f.release",
+      "size": 19186698,
+      "sha256": "2c50d19ac138458e2bc052a37bd1a73f81430f37eb7f96c411391c014f7a2351",
+      "pkg": "com.github.mytv.bv"
+    },
+    "mytv-android/myDV": {
+      "file": "mytv-android-mydv.apk",
+      "version": "2.5.60",
+      "size": 13187397,
+      "sha256": "9b7c500989873ada5414a5e3d4ef58de8af84b69fbd53db7f156034e100ef798",
+      "pkg": "com.github.mytv.dv"
+    },
+    "mytv-android/myHotpot": {
+      "file": "mytv-android-myhotpot.apk",
+      "version": "1.1.47",
+      "size": 22412813,
+      "sha256": "68624124065b0a9728904bc1d520b523e4200d784df2a2b5d45b7e14cbbea2a4",
+      "pkg": "com.github.mytv.myhotpot"
+    },
+    "mytv-android/myMusic": {
+      "file": "mytv-android-mymusic.apk",
+      "version": "1.1.173",
+      "size": 15283988,
+      "sha256": "4f019b904816daa8462be3520ceb2d19c290def493e08500438c85fb8f488f39",
+      "pkg": "com.mytv.mymusic"
+    },
+    "mytv-android/mytv-android": {
+      "file": "mytv-android-mytv-android.apk",
+      "version": "3.0.0.252",
+      "size": 19410290,
+      "sha256": "6dcf806204c3fd27e02629cab7dd7b64737a063b36b763ffcab6cc42994c24af",
+      "pkg": "com.github.mytv.android"
+    },
+    "pengchujin/aerial-tv": {
+      "file": "pengchujin-aerial-tv.apk",
+      "version": "1.86",
+      "size": 3159642,
+      "sha256": "a301b3a09891a31926e43e627830b9896245ac5822695fb80a19be4fde448bab",
+      "pkg": "app.orchard.tv"
+    },
+    "udhaykumarbala/cleanyourtv-app": {
+      "file": "udhaykumarbala-cleanyourtv-app.apk",
+      "version": "0.4.0",
+      "size": 7035975,
+      "sha256": "a8282d5a1c40156aabde1be5b60bc96875e7b516358615fda42431001dcefb84",
+      "pkg": "tv.cleanyour.app"
+    },
+    "vesaaa/vstv": {
+      "file": "vesaaa-vstv.apk",
+      "version": "2.8.0",
+      "size": 7349465,
+      "sha256": "52582233d44b93e1745873320b206540711b6969656d5edd93936c608eada393",
+      "pkg": "com.vesaa.mytv"
+    },
+    "wangshaojie/LibreTV-App": {
+      "file": "wangshaojie-libretv-app.apk",
+      "version": "2.0.15",
+      "size": 4225956,
+      "sha256": "667785586a421d4d83f9a0507e2364d0f03fa801bac689a8ed44be851cd4350d",
+      "pkg": "com.wangshaojie.libretv"
+    },
+    "addozhang/leancast": {
+      "file": "addozhang-leancast.apk",
+      "version": "0.2.7",
+      "size": 5421795,
+      "sha256": "e784f3599683fff09812667f88f87be0f4e45fd363c61d90a4ec9b5658af51d1",
+      "pkg": "io.leancast"
+    },
+    "bk138/droidVNC-NG": {
+      "file": "bk138-droidvnc-ng.apk",
+      "version": "2.22.3",
+      "size": 6511439,
+      "sha256": "71c752dab6c948c0e1ea06916f2ffd484bbc7c57a48af0ee05a718aca3adab8b",
+      "pkg": "net.christianbeier.droidvnc_ng"
+    },
+    "NeoApplications/Neo-Backup": {
+      "file": "neoapplications-neo-backup.apk",
+      "version": "8.3.18",
+      "size": 11430871,
+      "sha256": "d2bd2fbd57bf1e99d12a40ba4418e66543a2983742f16b0f3509262f36f7b4f7",
+      "pkg": "com.machiav3lli.backup"
+    },
+    "keymapperorg/KeyMapper": {
+      "file": "keymapperorg-keymapper.apk",
+      "version": "4.7.1-foss",
+      "size": 15071326,
+      "sha256": "b1702e69f0f083a9f88a0ffb4e22d92ce99b72307155d941451eb6cc820a7125",
+      "pkg": "io.github.sds100.keymapper"
+    },
+    "MatsuriDayo/NekoBoxForAndroid": {
+      "file": "matsuridayo-nekobox.apk",
+      "version": "1.4.2",
+      "size": 15252519,
+      "sha256": "d01e76feeb05e4701f3ae382cb71c0a3ebb77039005e5893f8817e1051f8ac28",
+      "pkg": "moe.nb4a"
+    },
+    "d4rken-org/sdmaid-se": {
+      "file": "d4rken-org-sdmaid-se.apk",
+      "version": "2.2.3-rc0",
+      "size": 18190619,
+      "sha256": "29a98e6160cab1e0fe137e7b19210651122c6ea43791cddc66924ca12e103ac2",
+      "pkg": "eu.darken.sdmse"
+    },
+    "pangtugg/easytv-partner": {
+      "file": "easytv-partner.apk",
+      "version": "20261225a",
+      "size": 8596004,
+      "sha256": "784a09f33ec5331dee81bb6abdad32f76680aa042c51d131dd5ff7905da19bf7",
+      "pkg": "com.easytv.partner"
+    },
+    "margbug01/MyDouyin": {
+      "file": "margbug01-mydouyin.apk",
+      "version": "0.4.3-tv",
+      "size": 16230143,
+      "sha256": "98d9d54ac5507b411a4dc0071d44034c8506fddf5278febb486230503543ac2b",
+      "pkg": "dev.margbug.mydouyin.tv"
+    },
+    "pan8664716/HGTV": {
+      "file": "pan8664716-hgtv.apk",
+      "version": "1.4.2.4",
+      "size": 4020863,
+      "sha256": "ea502ef059d4cd30d52a163a1c4e42a72a5d762fd35901358454e43f2c81fdee",
+      "pkg": "com.hgtv.star"
+    },
+    "aston314/hongguo-tv-releases": {
+      "file": "aston314-hongguo-tv-releases.apk",
+      "version": "0.2.189",
+      "size": 31063051,
+      "sha256": "a3f00f522f463a46ef90bd6736f7e6c341569e40db5a653740fd4e7427a1b45c",
+      "pkg": "rocks.aston.hongguotv"
+    },
+    "skydeadpeng/hongguo-android-cast": {
+      "file": "skydeadpeng-hongguo-android-cast.apk",
+      "version": "0.13.33",
+      "size": 7193088,
+      "sha256": "7c6fe56ed253912cbdaaf786a4ef56a47497ba2996114ec16e8a763a81ada11c",
+      "pkg": "io.github.jackotom.hongguo.android.tv"
+    },
+    "OOIUa/hongguo-android": {
+      "file": "ooiua-hongguo-android.apk",
+      "version": "0.9.3",
+      "size": 12914494,
+      "sha256": "7124a4099cdedaaafa42c35f55e3980cb266024271d8731fd1f505b6e2ecf653",
+      "pkg": "com.hongguo.android"
+    },
+    "N3urda/hongguoTV": {
+      "file": "n3urda-hongguotv.apk",
+      "version": "0.16.37",
+      "size": 3577884,
+      "sha256": "71787bf11f036297904d2d9c647c0942294d04382803fb4aea1d22fd261ad0e5",
+      "pkg": "com.hongguotv.nativeapp"
+    },
+    "mytv-android/myBox": {
+      "file": "mytv-android-mybox.apk",
+      "version": "1.1.21",
+      "size": 11382556,
+      "sha256": "02c32dfefb62437e840dce4c39074cb635878e2aecb34b43d694fb942af78a54",
+      "pkg": "com.github.mytv.box"
+    }
+  }
+}
