@@ -1,13 +1,13 @@
 {
   "version": 1,
   "channel": "lite",
-  "versionName": "1.1",
-  "versionCode": 67,
-  "stamp": "20261224b",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.1-20261224b.apk",
-  "size": 565733,
-  "sha256": "c9344d9e3c7b90aeff2a0e1a4fb6defa5a5fff5291883115c12f73fc92db7980",
+  "versionName": "1.6.3.5",
+  "versionCode": 104,
+  "stamp": "20261225a",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.6.3.5-20261225a.apk",
+  "size": 571623,
+  "sha256": "c6a2fea35654c10e899205eb05faf6d5884c6186b836a02f9b5d1159ec22e51c",
   "notes": [
-    "v1.6.2：优化界面动效，改进性能自测方式。"
+    "修复电视端界面崩溃错误。遥控器操作逻辑优化。提升联网更新订阅源，更新推送方式，优化镜像加速。自检更新逻辑优化。"
   ]
 }
