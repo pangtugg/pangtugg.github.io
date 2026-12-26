@@ -3,10 +3,10 @@
   "channel": "lite",
   "versionName": "1.6.3.5",
   "versionCode": 104,
-  "stamp": "20261225a",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.6.3.5-20261225a.apk",
-  "size": 571623,
-  "sha256": "c6a2fea35654c10e899205eb05faf6d5884c6186b836a02f9b5d1159ec22e51c",
+  "stamp": "20261225b",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.6.3.5-20261225b.apk",
+  "size": 573240,
+  "sha256": "082c57cb439aa2949213faa853240b122d5b00c9b6ed81242bf61d8881da6c09",
   "notes": [
     "修复电视端界面崩溃错误。遥控器操作逻辑优化。提升联网更新订阅源，更新推送方式，优化镜像加速。自检更新逻辑优化。"
   ]

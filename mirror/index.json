@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "files": {
     "Ansub/tv-detox": {
       "file": "ansub-tv-detox.apk",
@@ -164,9 +164,9 @@
     },
     "pangtugg/easytv-partner": {
       "file": "easytv-partner.apk",
-      "version": "20261225a",
+      "version": "20261225b",
       "size": 8596004,
-      "sha256": "784a09f33ec5331dee81bb6abdad32f76680aa042c51d131dd5ff7905da19bf7",
+      "sha256": "8b92cfa440430bfe1e79ed0369663e15e10282fa797d1189037b27e06f8efcb0",
       "pkg": "com.easytv.partner"
     },
     "margbug01/MyDouyin": {

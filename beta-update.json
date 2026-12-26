@@ -3,10 +3,10 @@
   "channel": "beta",
   "versionName": "1.6.3.5",
   "versionCode": 104,
-  "stamp": "20261225a",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.6.3.5-20261225a.apk",
+  "stamp": "20261225b",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.6.3.5-20261225b.apk",
   "size": 8596004,
-  "sha256": "784a09f33ec5331dee81bb6abdad32f76680aa042c51d131dd5ff7905da19bf7",
+  "sha256": "8b92cfa440430bfe1e79ed0369663e15e10282fa797d1189037b27e06f8efcb0",
   "notes": [
     "修复电视端界面崩溃错误。遥控器操作逻辑优化。提升联网更新订阅源，更新推送方式，优化镜像加速。自检更新逻辑优化。"
   ]
