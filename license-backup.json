@@ -1,15 +1,15 @@
 {
-  "serverTime": 1798261200253,
-  "server_time_utc": "2026-12-26T05:00:00.000Z",
+  "serverTime": 1798831772507,
+  "server_time_utc": "2027-01-01T19:29:32.507000Z",
   "latestVersionCode": 104,
   "minCompatibleVersionCode": 101,
-  "apkUrl": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.6.3.5-20261225c.apk",
+  "apkUrl": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-1.6.3.5-20270102a.apk",
   "versionName": "1.6.3.5",
-  "buildStamp": "20261225c",
+  "buildStamp": "20270102a",
   "paid_feature_enabled": false,
   "device_code": "",
   "license_status": "free",
   "license_expire_at": 0,
   "max_devices_per_code": 2,
-  "sign": "5d5ad2a843c88ff33d91ca1f00a881faa922431c174f43bc3320952b281b14e6"
+  "sign": "13b128d5298cf89ac8ac1dc584f7712c17c55b0b496134d171032f35586f90f4"
 }
