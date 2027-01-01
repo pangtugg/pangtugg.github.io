@@ -164,9 +164,9 @@
     },
     "pangtugg/easytv-partner": {
       "file": "easytv-partner.apk",
-      "version": "20270102a",
+      "version": "20270102b",
       "size": 8596004,
-      "sha256": "7cd7002809a9f43e613dd19caae78bc71858ed432bc742990e078b10eea14416",
+      "sha256": "963971f2c21f9f7074715d7fb797e9e27f234d8b305dc3d123117dbd2f5dccff",
       "pkg": "com.easytv.partner"
     },
     "margbug01/MyDouyin": {
