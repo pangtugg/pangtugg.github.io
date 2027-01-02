@@ -3,11 +3,11 @@
   "channel": "lite",
   "versionName": "1.6.3.5",
   "versionCode": 104,
-  "stamp": "20270102b",
-  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.6.3.5-20270102b.apk",
-  "size": 573257,
-  "sha256": "a87f58af3ffe9656c66e5b60f5dfb60b2c1e28063499485116bc5e76fd7a1f81",
+  "stamp": "20270102c",
+  "apk": "https://pangtugg-d2gmuziav517ab22a-1256938175.tcloudbaseapp.com/downloads/easytv-lite-1.6.3.5-20270102c.apk",
+  "size": 573263,
+  "sha256": "765e6b9c002f76c14e8ea31c5aa73f76df1438953d5c5825c9babd0f09be2228",
   "notes": [
-    "修好了商店装的应用检查更新查不到新版、进度条黑线闪、更新列表首行被截断、装完的条目不走、下载慢不会自动换线路；应用管理新增按大小/最近使用排序。修复应用更新页网络提示下的闪动横线，商店可识别 haloTV 6.0 新版本。"
+    "修好了商店装的应用检查更新查不到新版、进度条黑线闪、更新列表首行被截断、装完的条目不走、下载慢不会自动换线路；应用管理新增按大小/最近使用排序。修复应用更新页网络提示下的闪动横线，商店可识别 haloTV 6.0 新版本。下载先测速挑最快站点；低于 500K/秒自动切线路，全部偏慢时挑实测最快的一条稳稳下完，不再反复失败。"
   ]
 }
